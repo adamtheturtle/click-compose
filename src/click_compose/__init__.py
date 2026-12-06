@@ -64,8 +64,8 @@ def sequence_validator(
     return callback
 
 
-# The public callback for removing duplicates returns a tuple.
-@beartype
+# The public callback checks argument types. CrossHair analyzes this helper
+# directly, and the callback relies on its tuple result.
 def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:  # noqa: NTR001
     """Return unique sequence items in their original order.
 
@@ -73,6 +73,7 @@ def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:  # noqa: NTR0
     post[]:
         len(_) <= len(sequence)
         all(item in sequence for item in _)
+        all(item in _ for item in sequence)
         all(_.count(item) == 1 for item in _)
         tuple(map(sequence.index, _)) == tuple(sorted(map(sequence.index, _)))
     """
