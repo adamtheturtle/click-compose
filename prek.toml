@@ -270,14 +270,16 @@ hooks = [
     id = "mypy-docs",
     priority = 540,
     name = "mypy-docs",
-    entry = 'uvx --from=doccmd==2026.9.16.1 doccmd --no-write-to-file --language=python --command="uv run --group=dev mypy"',
+    # Parallel workers can fail to start in these examples (python/mypy#21974).
+    entry = 'uvx --from=doccmd==2026.9.16.1 doccmd --no-write-to-file --language=python --command="uv run --group=dev mypy --num-workers=0"',
     language = "python",
     types_or = [
       "markdown",
       "rst"
     ],
     additional_dependencies = ["uv==0.11.7"],
-    stages = ["pre-push"]
+    stages = ["pre-push"],
+    require_serial = true
   },
   {
     id = "pylint",
