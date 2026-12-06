@@ -391,7 +391,7 @@ hooks = [
   },
   {
     id = "pyrefly-coverage",
-    priority = 540,
+    priority = 530,
     name = "pyrefly coverage",
     entry = "uv run --group=dev pyrefly coverage check --strict --fail-under 100",
     language = "python",
@@ -405,7 +405,7 @@ hooks = [
   },
   {
     id = "pyrefly-docs",
-    priority = 540,
+    priority = 545,
     name = "pyrefly-docs",
     entry = 'uvx --from=doccmd==2026.9.16.1 doccmd --no-write-to-file --example-workers 0 --language=python --command="uv run --group=dev pyrefly check"',
     language = "python",
