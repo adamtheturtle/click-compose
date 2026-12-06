@@ -64,7 +64,7 @@ def sequence_validator(
     return callback
 
 
-# The public deduplicate callback returns a tuple.
+# The public callback for removing duplicates returns a tuple.
 @beartype
 def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:  # noqa: NTR001
     """Return unique sequence items in their original order.
