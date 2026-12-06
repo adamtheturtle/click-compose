@@ -506,6 +506,18 @@ hooks = [
     require_serial = true
   },
   {
+    id = "no-tuple-returns",
+    priority = 500,
+    name = "no-tuple-returns",
+    entry = "uv run --group=dev no-tuple-returns",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python", "pyi"],
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    require_serial = true
+  },
+  {
     id = "shellcheck",
     priority = 500,
     name = "shellcheck",

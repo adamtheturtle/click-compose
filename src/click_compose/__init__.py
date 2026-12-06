@@ -64,8 +64,9 @@ def sequence_validator(
     return callback
 
 
+# The public deduplicate callback returns a tuple.
 @beartype
-def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:
+def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:  # noqa: NTR001
     """Return unique sequence items in their original order.
 
     raises: TypeError
@@ -92,7 +93,7 @@ def deduplicate(
     del ctx
     del param
 
-    return _deduplicate_sequence(sequence=sequence)
+    return _deduplicate_sequence(sequence=sequence)  # noqa: NTR001
 
 
 # Finite overloads check each type transition in a callback chain.
