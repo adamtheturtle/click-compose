@@ -440,6 +440,17 @@ hooks = [
     stages = ["pre-push"]
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+    stages = ["pre-commit"],
+    priority = 209,
+  },
+  {
     id = "ruff-check-fix",
     priority = 210,
     name = "ruff check",
