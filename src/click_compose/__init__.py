@@ -1,7 +1,4 @@
-"""
-Composable Click callback utilities for building flexible CLI
-applications.
-"""
+"""Compose Click callbacks to build flexible CLI applications."""
 
 from collections.abc import Callable, Sequence
 from typing import TypeAlias, TypeVar, overload
