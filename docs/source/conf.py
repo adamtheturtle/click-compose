@@ -140,5 +140,3 @@ rst_prolog = f"""
 .. |github-owner| replace:: adamtheturtle
 .. |github-repository| replace:: click-compose
 """
-
-coverage_modules = ["click_compose"]
