@@ -66,7 +66,7 @@ def sequence_validator(
 
 # The public callback checks argument types. CrossHair analyzes this helper
 # directly, and the callback relies on its tuple result.
-def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:  # noqa: NTR001
+def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:
     """Return unique sequence items in their original order.
 
     raises: TypeError
@@ -94,7 +94,7 @@ def deduplicate(
     del ctx
     del param
 
-    return _deduplicate_sequence(sequence=sequence)  # noqa: NTR001
+    return _deduplicate_sequence(sequence=sequence)
 
 
 # Finite overloads check each type transition in a callback chain.
