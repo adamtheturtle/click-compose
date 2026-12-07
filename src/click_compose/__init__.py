@@ -53,6 +53,7 @@ def sequence_validator(
         ctx: click.Context | None,
         param: click.Parameter | None,
         value: Sequence[T],
+        /,
     ) -> Sequence[U]:
         """Apply the validator to each element in the sequence."""
         return_values: list[U] = []
@@ -66,7 +67,7 @@ def sequence_validator(
 
 # The public callback checks argument types. CrossHair analyzes this helper
 # directly, and the callback relies on its tuple result.
-def _deduplicate_sequence(sequence: Sequence[T]) -> tuple[T, ...]:
+def _deduplicate_sequence(*, sequence: Sequence[T]) -> tuple[T, ...]:
     """Return unique sequence items in their original order.
 
     raises: TypeError
@@ -85,6 +86,7 @@ def deduplicate(
     ctx: click.Context | None,
     param: click.Parameter | None,
     sequence: Sequence[T],
+    /,
 ) -> Sequence[T]:
     """
     Return the sequence with duplicates removed while preserving
@@ -263,6 +265,7 @@ def multi_callback(
         ctx: click.Context | None,
         param: click.Parameter | None,
         value: object,
+        /,
     ) -> object:
         """Apply each callback to the preceding result."""
         for item in callbacks:

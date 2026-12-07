@@ -55,6 +55,6 @@ def test_deduplicate_empty_sequence() -> None:
 def test_deduplicate_returns_tuple() -> None:
     """The helper always returns a tuple even when given a list."""
     values = ["alpha", "alpha", "beta"]
-    result = deduplicate(ctx=None, param=None, sequence=values)
+    result = deduplicate(None, None, values)
     assert isinstance(result, tuple)
     assert result == ("alpha", "beta")
