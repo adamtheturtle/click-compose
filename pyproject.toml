@@ -284,6 +284,7 @@ ignore_names = [
     # Example commands in documentation
     "cmd",
     "copybutton_exclude",
+    "coverage_modules",
     "extensions",
     # pytest fixtures
     "fixture_*",
