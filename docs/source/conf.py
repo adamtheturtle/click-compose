@@ -18,6 +18,7 @@ project = _pyproject_config.name
 author = _pyproject_config.author
 
 extensions = [
+    "sphinx.ext.coverage",
     "myst_parser",
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
@@ -139,3 +140,5 @@ rst_prolog = f"""
 .. |github-owner| replace:: adamtheturtle
 .. |github-repository| replace:: click-compose
 """
+
+coverage_modules = ["click_compose"]

@@ -61,6 +61,7 @@ dev = [
     "no-tuple-returns==2026.12.7",
     "packaging>=24.0",
     "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0",
     "pydocstyle==6.3",
     "pygments==2.21.0",
@@ -243,6 +244,15 @@ SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
 
+[tool.pydoclint]
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
+
 [tool.interrogate]
 fail-under = 100
 # Overload stubs cannot have docstrings; the implementation is documented.
@@ -284,6 +294,7 @@ ignore_names = [
     # Example commands in documentation
     "cmd",
     "copybutton_exclude",
+    "coverage_modules",
     "extensions",
     # pytest fixtures
     "fixture_*",
