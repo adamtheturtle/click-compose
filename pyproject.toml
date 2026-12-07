@@ -244,6 +244,15 @@ SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
 
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-class-attributes = false
+check-return-types = false
+check-yield-types = false
+skip-checking-private-functions = true
+style = "google"
+
 [tool.interrogate]
 fail-under = 100
 # Overload stubs cannot have docstrings; the implementation is documented.
