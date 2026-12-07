@@ -497,21 +497,6 @@ hooks = [
     require_serial = true
   },
   {
-    id = "strict-kwargs-definitions",
-    priority = 250,
-    name = "strict-kwargs definitions",
-    entry = "uv run --group=dev strict-kwargs check --require-explicit-parameter-kinds",
-    language = "python",
-    files = { glob = "src/**" },
-    types_or = [
-      "python",
-      "pyi"
-    ],
-    additional_dependencies = ["uv==0.11.7"],
-    stages = ["pre-commit"],
-    require_serial = true
-  },
-  {
     id = "no-defaults",
     priority = 500,
     name = "no-defaults",

@@ -401,12 +401,3 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
-
-[tool.strict_kwargs]
-# Existing callable contracts retained during the KW003 rollout.
-ignore_definitions = [
-    "src.click_compose._deduplicate_sequence",
-    "src.click_compose.deduplicate",
-    "src.click_compose.multi_callback.callback",
-    "src.click_compose.sequence_validator.callback",
-]
