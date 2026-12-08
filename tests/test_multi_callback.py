@@ -13,18 +13,14 @@ def test_multi_callback() -> None:
     """All callbacks run in order with the previous result."""
 
     def double(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Double the value."""
         del ctx, param
         return value * 2
 
     def add_ten(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Add ten to the value."""
         del ctx, param
@@ -41,7 +37,10 @@ def test_multi_callback() -> None:
 
     @click.command()
     @click.option("--num", type=int, callback=callback)
-    def cmd(num: int) -> None:
+    def cmd(
+        *,
+        num: int,
+    ) -> None:
         """Test command."""
         click.echo(message=num)
 
@@ -63,9 +62,7 @@ def test_multi_callback_single() -> None:
     """A single callback is applied once."""
 
     def upper(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: str,
+        ctx: click.Context | None, param: click.Parameter | None, value: str, /
     ) -> str:
         """Uppercase the value."""
         del ctx, param
@@ -79,18 +76,14 @@ def test_multi_callback_changes_type() -> None:
     """Each tuple element can change the value type."""
 
     def to_string(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> str:
         """Convert an integer to a string."""
         del ctx, param
         return str(object=value)
 
     def add_suffix(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: str,
+        ctx: click.Context | None, param: click.Parameter | None, value: str, /
     ) -> str:
         """Add a suffix to a string."""
         del ctx, param
@@ -108,18 +101,14 @@ def test_multi_callback_ten_stages() -> None:
     """The longest supported heterogeneous tuple preserves endpoints."""
 
     def to_string(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> str:
         """Convert an integer to a string."""
         del ctx, param
         return str(object=value)
 
     def to_integer(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: str,
+        ctx: click.Context | None, param: click.Parameter | None, value: str, /
     ) -> int:
         """Convert a string to an integer."""
         del ctx, param
@@ -151,9 +140,7 @@ def test_multi_callback_long_same_type_sequence() -> None:
     """Same-type sequences can exceed the heterogeneous overload limit."""
 
     def increment(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Increment the value."""
         del ctx, param

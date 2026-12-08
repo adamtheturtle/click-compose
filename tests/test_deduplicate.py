@@ -14,7 +14,10 @@ def test_deduplicate_removes_duplicates() -> None:
 
     @click.command()
     @click.option("--item", multiple=True, callback=deduplicate)
-    def cmd(item: tuple[str, ...]) -> None:
+    def cmd(
+        *,
+        item: tuple[str, ...],
+    ) -> None:
         """Echo the unique items."""
         for value in item:
             click.echo(message=value)
@@ -42,7 +45,10 @@ def test_deduplicate_empty_sequence() -> None:
 
     @click.command()
     @click.option("--item", multiple=True, callback=deduplicate)
-    def cmd(item: tuple[str, ...]) -> None:
+    def cmd(
+        *,
+        item: tuple[str, ...],
+    ) -> None:
         """Report the number of values received."""
         click.echo(message=f"Count: {len(item)}")
 
