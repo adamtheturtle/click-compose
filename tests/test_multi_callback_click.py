@@ -15,18 +15,14 @@ def test_multi_callback_click_option() -> None:
     """Both callbacks are applied in sequence."""
 
     def double(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Double the value."""
         del ctx, param
         return value * 2
 
     def add_ten(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Add ten to the value."""
         del ctx, param
@@ -38,7 +34,10 @@ def test_multi_callback_click_option() -> None:
         type=int,
         callback=multi_callback(callbacks=(double, add_ten)),
     )
-    def cmd(num: int) -> None:
+    def cmd(
+        *,
+        num: int,
+    ) -> None:
         """Test command."""
         click.echo(message=num)
 
@@ -54,9 +53,7 @@ def test_multi_callback_with_validation() -> None:
     max_value = 100
 
     def validate_positive(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Validate that value is positive."""
         del ctx, param
@@ -66,9 +63,7 @@ def test_multi_callback_with_validation() -> None:
         return value
 
     def validate_max_100(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> int:
         """Validate that value is at most 100."""
         del ctx, param
@@ -85,7 +80,10 @@ def test_multi_callback_with_validation() -> None:
             callbacks=(validate_positive, validate_max_100),
         ),
     )
-    def cmd(num: int) -> None:
+    def cmd(
+        *,
+        num: int,
+    ) -> None:
         """Test command."""
         click.echo(message=num)
 
@@ -125,18 +123,14 @@ def test_multi_callback_with_type_conversion() -> None:
     """Callbacks can change the type of the value."""
 
     def to_string(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: int,
+        ctx: click.Context | None, param: click.Parameter | None, value: int, /
     ) -> str:
         """Convert value to string."""
         del ctx, param
         return str(object=value)
 
     def add_suffix(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: str,
+        ctx: click.Context | None, param: click.Parameter | None, value: str, /
     ) -> str:
         """Add suffix to string."""
         del ctx, param
@@ -157,7 +151,10 @@ def test_multi_callback_with_type_conversion() -> None:
         type=int,
         callback=callback,
     )
-    def cmd(num: str) -> None:
+    def cmd(
+        *,
+        num: str,
+    ) -> None:
         """Test command."""
         click.echo(message=num)
 
@@ -171,9 +168,7 @@ def test_multi_callback_with_cloup_option() -> None:
     """A generic callback pipeline is inferred within a Cloup option."""
 
     def validate_nonempty(
-        ctx: click.Context | None,
-        param: click.Parameter | None,
-        value: str,
+        ctx: click.Context | None, param: click.Parameter | None, value: str, /
     ) -> str:
         """Reject an empty value."""
         if value == "":
@@ -193,7 +188,10 @@ def test_multi_callback_with_cloup_option() -> None:
             ),
         ),
     )
-    def command(values: Sequence[str]) -> None:
+    def command(
+        *,
+        values: Sequence[str],
+    ) -> None:
         """Print the validated values."""
         click.echo(message=",".join(values))
 
