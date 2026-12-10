@@ -62,8 +62,7 @@ def sequence_validator(
     return callback
 
 
-# The public callback checks argument types. CrossHair analyzes this helper
-# directly, and the callback relies on its tuple result.
+@beartype
 def _deduplicate_sequence(*, sequence: Sequence[T]) -> tuple[T, ...]:
     """Return unique sequence items in their original order.
 
