@@ -102,13 +102,15 @@ intersphinx_mapping = {
 }
 nitpicky = True
 warning_is_error = True
-# Ignore TypeVar references - Sphinx treats TypeVars as py:data internally
-# but references them as py:class in type annotations, causing false warnings.
-# See: https://github.com/sphinx-doc/sphinx/issues/10974
+# Autodoc emits class references for local type parameters and the
+# private callback alias. Neither has a public class reference target.
+# https://github.com/sphinx-doc/sphinx/issues/10974
 nitpick_ignore = [
-    ("py:class", "click_compose.T"),
-    ("py:class", "click_compose.U"),
-    *[("py:class", f"click_compose._T{index}") for index in range(11)],
+    ("py:class", "_ClickCallback"),
+    ("py:class", "click_compose._ClickCallback"),
+    ("py:class", "T"),
+    ("py:class", "U"),
+    *[("py:class", f"T{index}") for index in range(11)],
 ]
 
 autoclass_content = "both"
