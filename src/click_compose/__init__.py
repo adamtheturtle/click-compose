@@ -1,7 +1,7 @@
 """Compose Click callbacks to build flexible CLI applications."""
 
 from collections.abc import Callable, Sequence
-from typing import TypeAlias, TypeVar, overload
+from typing import TypeVar, overload
 
 import click
 from beartype import beartype
@@ -20,13 +20,13 @@ _T8 = TypeVar("_T8")
 _T9 = TypeVar("_T9")
 _T10 = TypeVar("_T10")
 
-_ClickCallback: TypeAlias = Callable[
+type _ClickCallback[T, U] = Callable[
     [click.Context | None, click.Parameter | None, T], U
 ]
 
 
 @beartype
-def sequence_validator(
+def sequence_validator[T, U](
     *,
     validator: Callable[[click.Context | None, click.Parameter | None, T], U],
 ) -> Callable[
@@ -63,7 +63,7 @@ def sequence_validator(
 
 
 @beartype
-def _deduplicate_sequence(*, sequence: Sequence[T]) -> tuple[T, ...]:
+def _deduplicate_sequence[T](*, sequence: Sequence[T]) -> tuple[T, ...]:
     """Return unique sequence items in their original order.
 
     raises: TypeError
@@ -78,7 +78,7 @@ def _deduplicate_sequence(*, sequence: Sequence[T]) -> tuple[T, ...]:
 
 
 @beartype
-def deduplicate(
+def deduplicate[T](
     ctx: click.Context | None,
     param: click.Parameter | None,
     sequence: Sequence[T],
@@ -99,14 +99,14 @@ def deduplicate(
 # https://github.com/python/mypy/issues/8449
 # https://discuss.python.org/t/proposal-feedback-wanted-typing-relatedtypes-typing-relation-enables-type-hinting-variadic-compose-etc/56698
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1](
     *,
     callbacks: tuple[_ClickCallback[_T0, _T1],],
 ) -> _ClickCallback[_T0, _T1]: ...
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -116,7 +116,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -127,7 +127,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -139,7 +139,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -152,7 +152,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5, _T6](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -166,7 +166,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5, _T6, _T7](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -181,7 +181,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5, _T6, _T7, _T8](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -197,7 +197,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5, _T6, _T7, _T8, _T9](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -214,7 +214,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[_T0, _T1, _T2, _T3, _T4, _T5, _T6, _T7, _T8, _T9, _T10](
     *,
     callbacks: tuple[
         _ClickCallback[_T0, _T1],
@@ -232,7 +232,7 @@ def multi_callback(
 
 
 @overload
-def multi_callback(
+def multi_callback[T](
     *,
     callbacks: list[_ClickCallback[T, T]],
 ) -> _ClickCallback[T, T]: ...
