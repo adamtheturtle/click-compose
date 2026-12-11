@@ -102,7 +102,7 @@ intersphinx_mapping = {
 }
 nitpicky = True
 warning_is_error = True
-# Autodoc emits class references for local type parameters and the
+# Sphinx emits class references for local type parameters and the
 # private callback alias. Neither has a public class reference target.
 # https://github.com/sphinx-doc/sphinx/issues/10974
 nitpick_ignore = [
