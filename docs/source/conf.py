@@ -108,6 +108,8 @@ warning_is_error = True
 nitpick_ignore = [
     ("py:class", "_ClickCallback"),
     ("py:class", "click_compose._ClickCallback"),
+    ("py:class", "Input"),
+    ("py:class", "Output"),
     ("py:class", "T"),
     ("py:class", "U"),
     *[("py:class", f"T{index}") for index in range(11)],

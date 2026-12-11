@@ -6,8 +6,8 @@ from typing import overload
 import click
 from beartype import beartype
 
-type _ClickCallback[T, U] = Callable[
-    [click.Context | None, click.Parameter | None, T], U
+type _ClickCallback[Input, Output] = Callable[
+    [click.Context | None, click.Parameter | None, Input], Output
 ]
 
 
