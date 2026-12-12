@@ -1,12 +1,14 @@
 """Tests for multi-callback chains."""
 
-from collections.abc import Callable
-from typing import assert_type
+from typing import TYPE_CHECKING, assert_type
 
 import click
 from click.testing import CliRunner
 
-from click_compose import multi_callback
+from click_compose import ClickCallback, multi_callback
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def test_multi_callback() -> None:
@@ -30,10 +32,7 @@ def test_multi_callback() -> None:
         Callable[[click.Context | None, click.Parameter | None, int], int]
     ] = [double, add_ten, double]
     callback = multi_callback(callbacks=callbacks)
-    assert_type(
-        callback,
-        Callable[[click.Context | None, click.Parameter | None, int], int],
-    )
+    assert_type(callback, ClickCallback[int, int])
 
     @click.command()
     @click.option("--num", type=int, callback=callback)
@@ -90,10 +89,7 @@ def test_multi_callback_changes_type() -> None:
         return f"{value} items"
 
     callback = multi_callback(callbacks=(to_string, add_suffix))
-    assert_type(
-        callback,
-        Callable[[click.Context | None, click.Parameter | None, int], str],
-    )
+    assert_type(callback, ClickCallback[int, str])
     assert callback(None, None, 42) == "42 items"
 
 
@@ -128,10 +124,7 @@ def test_multi_callback_ten_stages() -> None:
             to_integer,
         ),
     )
-    assert_type(
-        callback,
-        Callable[[click.Context | None, click.Parameter | None, int], int],
-    )
+    assert_type(callback, ClickCallback[int, int])
     value = 42
     assert callback(None, None, value) == value
 
@@ -150,8 +143,5 @@ def test_multi_callback_long_same_type_sequence() -> None:
         Callable[[click.Context | None, click.Parameter | None, int], int]
     ] = [increment] * 11
     callback = multi_callback(callbacks=callbacks)
-    assert_type(
-        callback,
-        Callable[[click.Context | None, click.Parameter | None, int], int],
-    )
+    assert_type(callback, ClickCallback[int, int])
     assert callback(None, None, 0) == len(callbacks)

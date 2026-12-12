@@ -1,14 +1,27 @@
 """Compose Click callbacks to build flexible CLI applications."""
 
 from collections.abc import Callable, Sequence
-from typing import overload
+from typing import Protocol, overload
 
 import click
 from beartype import beartype
 
-type _ClickCallback[Input, Output] = Callable[
-    [click.Context | None, click.Parameter | None, Input], Output
-]
+
+class ClickCallback[Input, Output](Protocol):
+    """A parameter callback that accepts an input and returns a value.
+
+    In a callback chain, the next callback receives the returned value.
+    """
+
+    def __call__(  # noqa: V103
+        self,
+        ctx: click.Context | None,
+        param: click.Parameter | None,
+        value: Input,
+        /,
+    ) -> Output:
+        """Process the parameter value."""
+        ...
 
 
 @beartype
@@ -87,141 +100,141 @@ def deduplicate[T](
 @overload
 def multi_callback[T0, T1](
     *,
-    callbacks: tuple[_ClickCallback[T0, T1],],
-) -> _ClickCallback[T0, T1]: ...
+    callbacks: tuple[ClickCallback[T0, T1],],
+) -> ClickCallback[T0, T1]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
     ],
-) -> _ClickCallback[T0, T2]: ...
+) -> ClickCallback[T0, T2]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
     ],
-) -> _ClickCallback[T0, T3]: ...
+) -> ClickCallback[T0, T3]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
     ],
-) -> _ClickCallback[T0, T4]: ...
+) -> ClickCallback[T0, T4]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
     ],
-) -> _ClickCallback[T0, T5]: ...
+) -> ClickCallback[T0, T5]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5, T6](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
-        _ClickCallback[T5, T6],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
+        ClickCallback[T5, T6],
     ],
-) -> _ClickCallback[T0, T6]: ...
+) -> ClickCallback[T0, T6]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5, T6, T7](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
-        _ClickCallback[T5, T6],
-        _ClickCallback[T6, T7],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
+        ClickCallback[T5, T6],
+        ClickCallback[T6, T7],
     ],
-) -> _ClickCallback[T0, T7]: ...
+) -> ClickCallback[T0, T7]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5, T6, T7, T8](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
-        _ClickCallback[T5, T6],
-        _ClickCallback[T6, T7],
-        _ClickCallback[T7, T8],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
+        ClickCallback[T5, T6],
+        ClickCallback[T6, T7],
+        ClickCallback[T7, T8],
     ],
-) -> _ClickCallback[T0, T8]: ...
+) -> ClickCallback[T0, T8]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5, T6, T7, T8, T9](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
-        _ClickCallback[T5, T6],
-        _ClickCallback[T6, T7],
-        _ClickCallback[T7, T8],
-        _ClickCallback[T8, T9],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
+        ClickCallback[T5, T6],
+        ClickCallback[T6, T7],
+        ClickCallback[T7, T8],
+        ClickCallback[T8, T9],
     ],
-) -> _ClickCallback[T0, T9]: ...
+) -> ClickCallback[T0, T9]: ...
 
 
 @overload
 def multi_callback[T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10](
     *,
     callbacks: tuple[
-        _ClickCallback[T0, T1],
-        _ClickCallback[T1, T2],
-        _ClickCallback[T2, T3],
-        _ClickCallback[T3, T4],
-        _ClickCallback[T4, T5],
-        _ClickCallback[T5, T6],
-        _ClickCallback[T6, T7],
-        _ClickCallback[T7, T8],
-        _ClickCallback[T8, T9],
-        _ClickCallback[T9, T10],
+        ClickCallback[T0, T1],
+        ClickCallback[T1, T2],
+        ClickCallback[T2, T3],
+        ClickCallback[T3, T4],
+        ClickCallback[T4, T5],
+        ClickCallback[T5, T6],
+        ClickCallback[T6, T7],
+        ClickCallback[T7, T8],
+        ClickCallback[T8, T9],
+        ClickCallback[T9, T10],
     ],
-) -> _ClickCallback[T0, T10]: ...
+) -> ClickCallback[T0, T10]: ...
 
 
 @overload
 def multi_callback[T](
     *,
-    callbacks: list[_ClickCallback[T, T]],
-) -> _ClickCallback[T, T]: ...
+    callbacks: list[ClickCallback[T, T]],
+) -> ClickCallback[T, T]: ...
 
 
 @beartype

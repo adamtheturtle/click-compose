@@ -103,9 +103,6 @@ intersphinx_mapping = {
 nitpicky = True
 warning_is_error = True
 nitpick_ignore = [
-    # The private callback alias has no documentation target.
-    ("py:class", "_ClickCallback"),
-    ("py:class", "click_compose._ClickCallback"),
     # Sphinx warns about references to local type parameters.
     # https://github.com/sphinx-doc/sphinx/issues/14462
     ("py:class", "Input"),

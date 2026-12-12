@@ -1,6 +1,6 @@
 """Tests for Click and Cloup integration of multi_callback."""
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from textwrap import dedent
 from typing import assert_type
 
@@ -8,7 +8,12 @@ import click
 import cloup
 from click.testing import CliRunner
 
-from click_compose import deduplicate, multi_callback, sequence_validator
+from click_compose import (
+    ClickCallback,
+    deduplicate,
+    multi_callback,
+    sequence_validator,
+)
 
 
 def test_multi_callback_click_option() -> None:
@@ -137,13 +142,7 @@ def test_multi_callback_with_type_conversion() -> None:
         return f"{value} items"
 
     callback = multi_callback(callbacks=(to_string, add_suffix))
-    assert_type(
-        callback,
-        Callable[
-            [click.Context | None, click.Parameter | None, int],
-            str,
-        ],
-    )
+    assert_type(callback, ClickCallback[int, str])
 
     @click.command()
     @click.option(
