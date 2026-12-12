@@ -102,12 +102,9 @@ intersphinx_mapping = {
 }
 nitpicky = True
 warning_is_error = True
-# Sphinx emits class references for local type parameters and the
-# private callback alias. Neither has a public class reference target.
-# https://github.com/sphinx-doc/sphinx/issues/10974
 nitpick_ignore = [
-    ("py:class", "_ClickCallback"),
-    ("py:class", "click_compose._ClickCallback"),
+    # Sphinx warns about references to local type parameters.
+    # https://github.com/sphinx-doc/sphinx/issues/14462
     ("py:class", "Input"),
     ("py:class", "Output"),
     ("py:class", "T"),
