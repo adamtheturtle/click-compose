@@ -13,6 +13,8 @@ class ClickCallback[Input, Output](Protocol):
     In a callback chain, the next callback receives the returned value.
     """
 
+    # Vulture reports this method as unused when self is positional-only.
+    # https://github.com/jendrikseipp/vulture/pull/444
     def __call__(  # noqa: V103
         self,
         ctx: click.Context | None,
