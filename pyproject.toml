@@ -72,6 +72,7 @@ dev = [
     "pytest==9.2.0",
     "pytest-beartype==0.3.0",
     "pytest-cov==7.1.0",
+    "pytest-fail-on-skip==2026.12.16",
     "pytest-regressions==2.11.0",
     "pyyaml==6.0.4",
     "ruff==0.17.7",
@@ -362,6 +363,7 @@ analysis.strict-generic-narrowing = true
 beartype_packages = [ "click_compose" ]
 beartype_test_fixtures = true
 beartype_tests = true
+fail_on_skip = [ "." ]
 log_cli = true
 xfail_strict = true
 
