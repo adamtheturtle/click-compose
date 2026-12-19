@@ -118,14 +118,15 @@ hooks = [
 
 [[repos]]
 repo = "local"
+# doccmd depends on click-compose. All doccmd hooks use uvx so the released
+# package stays separate from this checkout.
 hooks = [
   {
     id = "patch-linter", groups = ["lint-pre-commit"],
     name = "Check tests for patching",
-    entry = "patch-linter",
+    entry = "uv run --group=dev patch-linter",
     language = "python",
-    language_version = "python3.14",
-    additional_dependencies = ["patch-linter==1.0.0"],
+    additional_dependencies = ["uv==0.14.0"],
     types = ["python"],
     stages = ["pre-commit"]
   },
@@ -441,6 +442,7 @@ hooks = [
   {
     id = "format-dedent", groups = ["lint-pre-commit"],
     name = "Format multiline strings with dedent",
+    # Install only the formatter so this hook can run without building the project.
     entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
@@ -683,6 +685,7 @@ hooks = [
   {
     id = "fixit", groups = ["lint-pre-commit"],
     name = "Check Python code with Fixit",
+    # Fixit requires Click <8.2. Its own lockfile keeps that cap out of dev.
     entry = "uv run --project .github/fixit --locked --isolated fixit lint src docs tests",
     language = "python",
     pass_filenames = false,
