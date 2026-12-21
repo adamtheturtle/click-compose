@@ -76,7 +76,7 @@ dev = [
     "pytest-fail-on-skip==2026.12.16.1",
     "pyyaml==6.0.5",
     "ruff==0.17.8",
-    "shellcheck-py==0.11.0.1",
+    "shellcheck-py==0.12.0.1",
     "shfmt-py==4.3.0",
     "snapper-fmt==0.13.0",
     "sphinx>=8.1.3",
