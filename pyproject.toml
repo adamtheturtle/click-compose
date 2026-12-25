@@ -78,7 +78,7 @@ dev = [
     "ruff==0.17.8",
     "shellcheck-py==0.12.0.1",
     "shfmt-py==4.3.0",
-    "snapper-fmt==0.13.4",
+    "snapper-fmt==0.13.5",
     "sphinx>=8.1.3",
     "sphinx-copybutton==0.5.2",
     "sphinx-lint==1.1.0",
